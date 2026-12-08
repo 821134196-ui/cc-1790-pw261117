@@ -32,3 +32,10 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# simulation / synthesis outputs
+sim/*.out
+sim/*.vcd
+sim/*.log
+sim/synth_netlist.v
+sim/gate/

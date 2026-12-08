@@ -1,0 +1,17 @@
+# Synthesize seq_pair and fail hard if any latch is inferred.
+read_verilog rtl/side_buffer2.v
+read_verilog rtl/seq_pair.v
+synth -top seq_pair -flatten
+stat
+
+# no latch cells may exist after synthesis (generic and internal cell names)
+select -assert-count 0 t:\$dlatch
+select -assert-count 0 t:\$_DLATCH_P_
+select -assert-count 0 t:\$_DLATCH_N_
+
+# sanity: the design must contain edge-triggered flip-flops
+# (synchronous-reset/enable flops map to the $_SDFF* family in Yosys)
+select -assert-min 1 t:\$_SDFF_PP0_
+select -assert-min 1 t:\$_SDFFE_PP0P_
+
+write_verilog -noattr sim/synth_netlist.v

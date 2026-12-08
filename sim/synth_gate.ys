@@ -1,0 +1,11 @@
+# Hierarchical netlist (keeps u_buf_a/u_buf_b names) for gate-level co-simulation.
+read_verilog rtl/side_buffer2.v
+read_verilog rtl/seq_pair.v
+synth -top seq_pair
+stat
+select -assert-count 0 t:\$dlatch
+select -assert-count 0 t:\$_DLATCH_P_
+select -assert-count 0 t:\$_DLATCH_N_
+select -assert-min 1 t:\$_SDFF_PP0_
+select -assert-min 1 t:\$_SDFFE_PP0P_
+write_verilog -noattr sim/gate/gate_netlist.v
